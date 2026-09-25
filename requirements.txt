@@ -1,0 +1,17 @@
+numpy
+pandas
+
+#face recognisition
+scikit-learn
+dlib
+
+git+https://github.com/ageitgey/face_recognition_models
+setuptools<70.0.0
+
+supabase #database
+bcrypt #harshing
+
+segno # qr code generator
+pillow #image processing
+
+streamlit #web app framework
