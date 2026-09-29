@@ -1,7 +1,13 @@
+streamlit #web app framework
+
+
+#utilities
+
 numpy
 pandas
 
 #face recognisition
+
 scikit-learn
 dlib
 
@@ -14,4 +20,3 @@ bcrypt #harshing
 segno # qr code generator
 pillow #image processing
 
-streamlit #web app framework

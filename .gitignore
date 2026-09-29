@@ -5,4 +5,4 @@
 __pycache__/
 venv/
 .streamlit/
-dist/
+dist/.streamlit/secrets.toml

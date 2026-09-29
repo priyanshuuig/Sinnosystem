@@ -18,7 +18,7 @@ def style_background_dashboard():
         """
         <style>
         .stApp {
-            background: #9C1FD6 !important;
+            background: #E0E3FF !important;
         }
         </style>
         """,
@@ -50,12 +50,12 @@ def style_base_layout():
 
         h2 {
             font-family: 'Ultra', sans-serif !important;
-            font-size: 3.5rem !important;
-            line-height: 1.2 !important;
+            font-size: 1rem !important;
+            line-height: 1 !important;
             margin-bottom: 0rem !important;
-            color: #E0E3FF !important;
+            color: #9C1FD6 !important;
             text-align: center !important;
-            padding: 3rem !important;
+            
         }
 
         h3, h4, p {
@@ -82,7 +82,7 @@ def style_base_layout():
 
         button[kind="tertiary"] {
             border-radius: 2.5rem !important; 
-            background-color: black !important;
+            background-color: #ea27d2 !important;
             color: white !important;
             padding: 10px 20px !important;
             border: none !important;
@@ -103,6 +103,14 @@ def style_base_layout():
             flex: 0 0 auto !important;
             width: auto !important;
         }
+
+        div[data-testid="stColumn"] {
+            padding-top: 0rem !important;
+            padding-bottom: 0rem !important;
+        }
+        div[data-testid="stVerticalBlock"] {
+            gap: 0.5rem !important;
+        }   
 
         </style>
         """,
