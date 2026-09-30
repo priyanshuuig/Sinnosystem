@@ -193,13 +193,12 @@ def teacher_tab_take_attendance():
 
 
      
-
-
 def teacher_tab_manage_subjects():
 
-     
     teacher_id = st.session_state.teacher_data['teacher_id']
+
     col1, col2 = st.columns(2)
+
     with col1:
         st.header('Manage Subjects', width='stretch')
 
@@ -207,33 +206,38 @@ def teacher_tab_manage_subjects():
         if st.button('Create New Subject', width='stretch'):
             create_subject_dialog(teacher_id)
 
-
     # LIST all SUBJECTS
     subjects = get_teacher_subjects(teacher_id)
+
     if subjects:
         for sub in subjects:
+
             stats = [
                 ("🫂", "Students", sub['total_students']),
                 ("🕰️", "Classes", sub['total_classes']),
-                ]
-        def share_btn():
-            if st.button(f"Share Code: {sub['name']}", key=f"share_{sub['subject_code']}", icon=":material/share:"):
-                share_subject_dialog(sub['name'], sub['subject_code'])
+            ]
+
+            subject_card(
+                name=sub['name'],
+                code=sub['subject_code'],
+                section=sub['section'],
+                stats=stats,
+            )
+
+            if st.button(
+                f"Share Code: {sub['name']}",
+                key=f"share_{sub['subject_code']}",
+                icon=":material/share:"
+            ):
+                share_subject_dialog(
+                    sub['name'],
+                    sub['subject_code']
+                )
+
             st.space()
 
-        subject_card(
-            name = sub['name'],
-            code = sub['subject_code'],
-            section = sub['section'],
-            stats=stats,
-            
-        )
-        share_btn()
     else:
         st.info("NO SUBJECTS FOUND. CREATE ONE ABOVE")
-
-
-
 
 
 def teacher_tab_attendance_records():
@@ -342,7 +346,9 @@ def teacher_screen_login():
     with btncl1:
            if st.button("Login", width="stretch"):
                  if login_teacher(teacher_username, teacher_password):
-                       st.toast("Welcome back!")
+                       teacher_name = st.session_state.teacher_data['name']
+
+                       st.toast(f"Welcome back, {teacher_name}! 👋")
                        import time
                        time.sleep(1)
                        st.rerun()
